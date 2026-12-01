@@ -6,7 +6,11 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.equipo.ecoreporte.reportes.entities.ReporteEntity
 
-@Database(entities = [ReporteEntity::class], version = 2, exportSchema = false)
+/**
+ * Base de datos local de Room para la caché de reportes y cola de sincronización offline.
+ * Versión 3: incorpora los campos de sincronización (`clientId`, `estado`, `sincronizado`).
+ */
+@Database(entities = [ReporteEntity::class], version = 3, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun reporteDao(): ReporteDao
 
@@ -21,6 +25,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "ecoreporte_db"
                 )
+                    // Recrea la tabla si cambia la versión del esquema durante el desarrollo
                     .fallbackToDestructiveMigration()
                     .build()
                 INSTANCE = instance
